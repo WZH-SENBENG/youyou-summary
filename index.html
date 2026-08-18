@@ -558,154 +558,160 @@ footer .foot-note{max-width:860px}
   </div>
 </figure>
 
-<h3>3.3 预约挂号时序 <span class="h3n">接口文档 §7</span></h3>
+<h3>3.3 预约挂号流程 <span class="h3n">接口文档 §7</span></h3>
 <figure class="fig">
-  <figcaption><span class="fig-no">图 3-3</span>预约挂号全链路：锁号 15 分钟 → 支付 → 确认 → 超时释放</figcaption>
-  <div class="fig-sub">排班是预约资源，不代表医生在线问诊状态；患者按城市 → 医院 → 科室 → 医生 → 号源逐级选择。</div>
-  <svg class="figsvg" viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="预约挂号时序图">
+  <figcaption><span class="fig-no">图 3-3</span>预约挂号流程：锁号 → 支付 → 确认 → 超时释放</figcaption>
+  <div class="fig-sub">排班是预约资源，不代表医生在线问诊状态；患者按城市→医院→科室→医生→号源逐级选择；所有请求经 gateway /app-api 转发。</div>
+  <svg class="figsvg" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="预约挂号流程">
     <defs><marker id="ar33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9686"/></marker></defs>
-    <rect class="nd" x="35" y="20" width="150" height="34" rx="7"/><text class="t-title" x="110" y="41" text-anchor="middle" style="font-size:11.5px">患者 H5</text>
-    <rect class="nd" x="235" y="20" width="190" height="34" rx="7"/><text class="t-codec" x="330" y="41" text-anchor="middle">health-appointment</text>
-    <rect class="nd" x="505" y="20" width="90" height="34" rx="7"/><text class="t-codec" x="550" y="41" text-anchor="middle">pay</text>
-    <rect class="nd-ext" x="670" y="20" width="120" height="34" rx="7"/><text class="t-title" x="730" y="41" text-anchor="middle" style="font-size:11.5px">支付宝沙箱</text>
-    <rect class="nd-job" x="845" y="20" width="100" height="34" rx="7"/><text class="t-title" x="895" y="41" text-anchor="middle" style="font-size:11.5px">定时任务</text>
-    <line class="life" x1="110" y1="54" x2="110" y2="500"/>
-    <line class="life" x1="330" y1="54" x2="330" y2="500"/>
-    <line class="life" x1="550" y1="54" x2="550" y2="500"/>
-    <line class="life" x1="730" y1="54" x2="730" y2="500"/>
-    <line class="life" x1="895" y1="54" x2="895" y2="500"/>
-    <text class="t-lbl" x="945" y="72" text-anchor="end">所有患者请求经 gateway /app-api 转发，图中省略</text>
-
-    <line class="edge" x1="110" y1="92" x2="330" y2="92" marker-end="url(#ar33)"/>
-    <text class="t-lbl" x="220" y="86" text-anchor="middle">查询 城市/医院/科室/号源（schedule/list）</text>
-    <line class="edge-d" x1="330" y1="110" x2="110" y2="110" marker-end="url(#ar33)"/>
-    <text class="t-lbl" x="220" y="123" text-anchor="middle">号源 · 挂号费（后台配置，医院/科室/号源可覆盖）</text>
-
-    <line class="edge" x1="110" y1="140" x2="330" y2="140" marker-end="url(#ar33)"/>
-    <text class="t-lbla" x="220" y="134" text-anchor="middle">pre-create（requestId 幂等）</text>
-    <rect class="nd-ghost" x="225" y="152" width="210" height="36" rx="6"/>
-    <text class="t-sub" x="330" y="167" text-anchor="middle" style="fill:var(--ink)">创建待支付单＋锁号 15 min</text>
-    <text class="t-code" x="330" y="181" text-anchor="middle">服务端读挂号费 · 幂等键 APPOINTMENT_CREATE</text>
-    <line class="edge-d" x1="330" y1="196" x2="110" y2="196" marker-end="url(#ar33)"/>
-    <text class="t-code" x="220" y="210" text-anchor="middle">appointmentId · bizOrderNo · amount · lockExpireAt</text>
-
-    <line class="edge" x1="110" y1="236" x2="550" y2="236" marker-end="url(#ar33)"/>
-    <text class="t-lbla" x="330" y="230" text-anchor="middle">pay/order/create（bizOrderNo · channel）</text>
-    <line class="edge-d" x1="550" y1="262" x2="110" y2="262" marker-end="url(#ar33)"/>
-    <text class="t-lbl" x="330" y="276" text-anchor="middle">payOrderNo（alipay 时返回 payParams）</text>
-
-    <rect class="frame" x="60" y="288" width="880" height="62" rx="6"/>
-    <rect x="60" y="288" width="104" height="17" rx="4" fill="var(--bg2)" stroke="#B9CCB9"/>
-    <text class="t-lbla" x="112" y="300" text-anchor="middle">channel=balance</text>
-    <line class="edge" x1="110" y1="318" x2="550" y2="318" marker-end="url(#ar33)"/>
-    <text class="t-lbl" x="330" y="312" text-anchor="middle">order/pay 余额同步扣款</text>
-    <text class="t-lblw" x="330" y="338" text-anchor="middle">Seata AT 全局事务：建单锁号＋扣款＋确认</text>
-
-    <rect class="frame" x="60" y="358" width="880" height="92" rx="6"/>
-    <rect x="60" y="358" width="94" height="17" rx="4" fill="var(--bg2)" stroke="#B9CCB9"/>
-    <text class="t-lble" x="107" y="370" text-anchor="middle">channel=alipay</text>
-    <line class="edge" x1="110" y1="384" x2="730" y2="384" marker-end="url(#ar33)"/>
-    <text class="t-lbl" x="420" y="378" text-anchor="middle">沙箱收银台支付</text>
-    <line class="edge" x1="730" y1="410" x2="550" y2="410" marker-end="url(#ar33)"/>
-    <text class="t-lbla" x="640" y="404" text-anchor="middle">异步 notify（验签）</text>
-    <text class="t-code" x="640" y="424" text-anchor="middle">幂等键 PAY_NOTIFY:{orderNo}</text>
-    <line class="edge-d" x1="550" y1="436" x2="110" y2="436" marker-end="url(#ar33)"/>
-    <text class="t-lbl" x="330" y="430" text-anchor="middle">前端跳转 ≠ 支付成功，以 order/status 或回调为准</text>
-
-    <line class="edge" x1="550" y1="466" x2="330" y2="466" marker-end="url(#ar33)"/>
-    <text class="t-lbla" x="440" y="460" text-anchor="middle">支付成功 → 确认预约</text>
-    <line class="edge-d" x1="330" y1="490" x2="110" y2="490" marker-end="url(#ar33)"/>
-    <text class="t-lbla" x="220" y="484" text-anchor="middle">「已预约」✓</text>
-
-    <rect class="frame" x="430" y="508" width="518" height="92" rx="6"/>
-    <rect x="430" y="508" width="90" height="17" rx="4" fill="var(--bg2)" stroke="#B9CCB9"/>
-    <text class="t-lblp" x="475" y="520" text-anchor="middle">超时补偿</text>
-    <rect class="nd-job" x="610" y="530" width="250" height="30" rx="6"/>
-    <text class="t-codec" x="735" y="549" text-anchor="middle">AppointmentSlotReleaseJob</text>
-    <text class="t-lbl" x="689" y="576" text-anchor="middle">仅处理已到 lockExpireAt 且仍待支付：原子关单 · 释放号源 · 记录支付超时</text>
-    <text class="t-code" x="689" y="592" text-anchor="middle">幂等键 APPOINTMENT_RELEASE:{appointmentId}:{lockExpireAt} · 失败重试</text>
+    <!-- Row 1: main flow -->
+    <rect class="nd" x="20" y="30" width="130" height="48" rx="8"/>
+    <text class="t-title" x="85" y="50" text-anchor="middle">查询号源</text>
+    <text class="t-code" x="85" y="68" text-anchor="middle">schedule/list</text>
+    <line class="edge" x1="150" y1="54" x2="180" y2="54" marker-end="url(#ar33)"/>
+    <rect class="nd" x="180" y="30" width="150" height="48" rx="8"/>
+    <text class="t-title" x="255" y="50" text-anchor="middle">预创建单 + 锁号</text>
+    <text class="t-code" x="255" y="68" text-anchor="middle">15min · requestId 幂等</text>
+    <line class="edge" x1="330" y1="54" x2="360" y2="54" marker-end="url(#ar33)"/>
+    <rect class="nd" x="360" y="30" width="130" height="48" rx="8"/>
+    <text class="t-title" x="425" y="50" text-anchor="middle">创建支付单</text>
+    <text class="t-code" x="425" y="68" text-anchor="middle">pay/order/create</text>
+    <line class="edge" x1="490" y1="54" x2="520" y2="54" marker-end="url(#ar33)"/>
+    <polygon points="520,54 560,22 600,54 560,86" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="560" y="50" text-anchor="middle" style="font-size:12px">渠道?</text>
+    <text class="t-sub" x="560" y="66" text-anchor="middle" style="font-size:10px">channel</text>
+    <!-- Branch: balance -->
+    <path class="edge" d="M520,54 L510,54 L510,120 L560,120 L600,120" marker-end="url(#ar33)"/>
+    <text class="t-lbla" x="530" y="100" text-anchor="middle" style="font-size:10px">余额</text>
+    <rect class="nd-fill" x="600" y="96" width="130" height="48" rx="8"/>
+    <text class="t-w" x="665" y="116" text-anchor="middle">同步扣款</text>
+    <text x="665" y="134" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">Seata AT 全局事务</text>
+    <!-- Branch: alipay -->
+    <path class="edge" d="M600,54 L640,54 L640,120 L600,120" stroke="#175CD3" stroke-width="1.5" fill="none" marker-end="url(#ar33)"/>
+    <text class="t-lble" x="620" y="48" text-anchor="middle" style="font-size:10px">支付宝</text>
+    <rect class="nd" x="600" y="160" width="130" height="48" rx="8"/>
+    <text class="t-title" x="665" y="180" text-anchor="middle">沙箱收银台</text>
+    <text class="t-sub" x="665" y="198" text-anchor="middle">异步 notify 验签</text>
+    <path class="edge" d="M665,160 L665,144 L730,144 L730,120 L730,120" stroke="#7E9686" stroke-width="1.5" fill="none" marker-end="url(#ar33)"/>
+    <text class="t-code" x="755" y="140" text-anchor="middle" style="font-size:10px">PAY_NOTIFY:{orderNo}</text>
+    <!-- Merge to payment success check -->
+    <path class="edge" d="M730,120 L780,120 L780,54 L600,54" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#ar33)" style="opacity:0.5"/>
+    <line class="edge" x1="600" y1="54" x2="640" y2="54" marker-end="url(#ar33)" style="opacity:0"/>
+    <!-- Payment result diamond -->
+    <line class="edge" x1="640" y1="54" x2="670" y2="54" marker-end="url(#ar33)" style="opacity:0"/>
+    <!-- Actually let me redo: from balance/alipay merge to success check -->
+    <!-- Success path -->
+    <path class="edge" d="M665,96 L665,80 L760,80 L760,54 L640,54" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+    <polygon points="640,54 680,22 720,54 680,86" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="680" y="50" text-anchor="middle" style="font-size:11px">成功?</text>
+    <!-- Yes -->
+    <line class="edge" x1="720" y1="54" x2="770" y2="54" marker-end="url(#ar33)"/>
+    <text class="t-lbla" x="745" y="46" text-anchor="middle" style="font-size:10px">是</text>
+    <rect class="nd-fill" x="770" y="30" width="130" height="48" rx="8"/>
+    <text class="t-w" x="835" y="50" text-anchor="middle">确认预约</text>
+    <text x="835" y="68" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">「已预约」✓</text>
+    <line class="edge" x1="835" y1="78" x2="835" y2="110" marker-end="url(#ar33)"/>
+    <rect class="nd" x="770" y="110" width="130" height="44" rx="8" style="opacity:0.65"/>
+    <text class="t-title" x="835" y="128" text-anchor="middle" style="fill:var(--muted)">完成/爽约</text>
+    <text class="t-sub" x="835" y="144" text-anchor="middle" style="fill:var(--muted)">运营人工标记</text>
+    <!-- No/timeout -->
+    <path class="edge-r" d="M680,86 L680,230 L520,230 L520,280" marker-end="url(#ar33)"/>
+    <text class="t-lblr" x="580" y="222" text-anchor="middle">否 / 超时</text>
+    <rect class="nd-warn" x="450" y="280" width="140" height="44" rx="8"/>
+    <text class="t-lblw" x="520" y="298" text-anchor="middle">释放号源 + 关单</text>
+    <text x="520" y="314" text-anchor="middle" style="font-size:10px;fill:var(--ink)">SlotReleaseJob · 幂等</text>
+    <!-- Cancel before visit -->
+    <path class="edge" d="M770,54 L740,54 L740,230 L620,230 L620,280" stroke="#B54708" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar33)"/>
+    <text class="t-lblr" x="680" y="222" text-anchor="middle" style="fill:var(--warn)">就诊前取消</text>
+    <rect class="nd-warn" x="620" y="280" width="130" height="44" rx="8" style="opacity:0.8"/>
+    <text class="t-lblw" x="685" y="298" text-anchor="middle">全额退款</text>
+    <text x="685" y="314" text-anchor="middle" style="font-size:10px;fill:var(--ink)">原路退回</text>
+    <text class="t-lbl" x="20" y="320" style="fill:var(--muted);font-size:10.5px">金额只取服务端业务单；前端跳转 ≠ 支付成功，以回调或 order/status 为准</text>
   </svg>
   <div class="fig-notes">
-    <span>就诊前取消 → 全额原路退款（余额回充 / 沙箱退款）</span>
-    <span>完成 / 爽约由医疗资源运营专员人工标记（health:appointment:complete / mark-no-show）</span>
-    <span>退款成功 / 失败只更新退款记录，不静默成功</span>
+    <span><i style="background:var(--accent)"></i>已预约</span>
+    <span><i style="background:var(--warn)"></i>超时释放 / 退款</span>
+    <span><i style="background:var(--ext)"></i>支付宝链路</span>
+    <span>Seata AT：建单锁号 + 扣款 + 确认</span>
   </div>
 </figure>
 
-<h3>3.4 在线问诊时序 <span class="h3n">接口文档 §9 · §11</span></h3>
+<h3>3.4 在线问诊流程 <span class="h3n">接口文档 §9 · §11</span></h3>
 <figure class="fig">
-  <figcaption><span class="fig-no">图 3-4</span>付费在线问诊全链路：患者选医生付费 → 接诊计时 → 超时退款 / 自动结束</figcaption>
-  <div class="fig-sub">患者选择医生并支付问诊费后才进入待接诊列表，禁止医生抢单；问诊消息独立建模，不复用 AI 聊天接口。</div>
-  <svg class="figsvg" viewBox="0 0 960 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="在线问诊时序图">
+  <figcaption><span class="fig-no">图 3-4</span>在线问诊流程：选医生 → 支付 → 接诊计时 → 超时退款 / 自动结束</figcaption>
+  <div class="fig-sub">患者选医生并支付问诊费后才进入待接诊列表，禁止医生抢单；问诊消息独立建模，不复用 AI 聊天接口；医生端 platform=DOCTOR 登录。</div>
+  <svg class="figsvg" viewBox="0 0 960 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="在线问诊流程">
     <defs><marker id="ar34" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9686"/></marker></defs>
-    <rect class="nd" x="45" y="20" width="120" height="34" rx="7"/><text class="t-title" x="105" y="41" text-anchor="middle" style="font-size:11.5px">医生 H5</text>
-    <rect class="nd" x="225" y="20" width="130" height="34" rx="7"/><text class="t-title" x="290" y="41" text-anchor="middle" style="font-size:11.5px">患者 H5</text>
-    <rect class="nd" x="420" y="20" width="200" height="34" rx="7"/><text class="t-codec" x="520" y="41" text-anchor="middle">health-consult</text>
-    <rect class="nd" x="665" y="20" width="80" height="34" rx="7"/><text class="t-codec" x="705" y="41" text-anchor="middle">pay</text>
-    <rect class="nd-job" x="835" y="20" width="100" height="34" rx="7"/><text class="t-title" x="885" y="41" text-anchor="middle" style="font-size:11.5px">定时任务</text>
-    <line class="life" x1="105" y1="54" x2="105" y2="500"/>
-    <line class="life" x1="290" y1="54" x2="290" y2="500"/>
-    <line class="life" x1="520" y1="54" x2="520" y2="500"/>
-    <line class="life" x1="705" y1="54" x2="705" y2="500"/>
-    <line class="life" x1="885" y1="54" x2="885" y2="500"/>
-    <text class="t-lbl" x="945" y="72" text-anchor="end">医生端与患者端同属 /app-api，platform=DOCTOR 登录</text>
-
-    <line class="edge" x1="105" y1="90" x2="520" y2="90" marker-end="url(#ar34)"/>
-    <text class="t-lbl" x="312" y="84" text-anchor="middle">status/update 设置在线（只影响问诊列表，不改排班）</text>
-    <line class="edge" x1="290" y1="118" x2="520" y2="118" marker-end="url(#ar34)"/>
-    <text class="t-lbl" x="405" y="112" text-anchor="middle">浏览在线医生 online/page</text>
-    <line class="edge" x1="290" y1="146" x2="520" y2="146" marker-end="url(#ar34)"/>
-    <text class="t-lbla" x="405" y="140" text-anchor="middle">pre-create（doctorId · 主诉≤500字 · requestId）</text>
-    <rect class="nd-ghost" x="415" y="158" width="210" height="36" rx="6"/>
-    <text class="t-sub" x="520" y="173" text-anchor="middle" style="fill:var(--ink)">校验医生在线 → 建「待支付」问诊单</text>
-    <text class="t-code" x="520" y="187" text-anchor="middle">记录患者选定的医生 · 禁止抢单</text>
-
-    <line class="edge" x1="290" y1="212" x2="705" y2="212" marker-end="url(#ar34)"/>
-    <text class="t-lbla" x="497" y="206" text-anchor="middle">order/create → 余额 order/pay / 支付宝异步回调</text>
-    <line class="edge" x1="705" y1="240" x2="520" y2="240" marker-end="url(#ar34)"/>
-    <text class="t-lblp" x="612" y="234" text-anchor="middle">ConsultBizApi.confirmPaid</text>
-    <text class="t-code" x="612" y="252" text-anchor="middle">CONSULT_PAY_CONFIRM:{payOrderNo}</text>
-    <rect class="nd-ghost" x="400" y="260" width="240" height="30" rx="6"/>
-    <text class="t-sub" x="520" y="279" text-anchor="middle" style="fill:var(--ink)">「待接诊」→ 进入该医生待接诊列表</text>
-
-    <line class="edge-d" x1="520" y1="306" x2="105" y2="306" marker-end="url(#ar34)"/>
-    <text class="t-lbl" x="312" y="300" text-anchor="middle">新待接诊提醒（pending 分页）</text>
-    <line class="edge" x1="105" y1="334" x2="520" y2="334" marker-end="url(#ar34)"/>
-    <text class="t-lbla" x="312" y="328" text-anchor="middle">accept 接诊（10 分钟时限内）</text>
-    <rect class="nd-ghost" x="395" y="346" width="250" height="40" rx="6"/>
-    <text class="t-sub" x="520" y="361" text-anchor="middle" style="fill:var(--ink)">固化 startAt · expiresAt = startAt + 时长</text>
-    <text class="t-code" x="520" y="378" text-anchor="middle">默认 120 min · 健康规则运营专员后台配置</text>
-
-    <rect class="frame" x="60" y="400" width="880" height="60" rx="6"/>
-    <rect x="60" y="400" width="110" height="17" rx="4" fill="var(--bg2)" stroke="#B9CCB9"/>
-    <text class="t-lbla" x="115" y="412" text-anchor="middle">问诊中 · 计时</text>
-    <line class="edge" x1="290" y1="432" x2="520" y2="432" marker-end="url(#ar34)"/>
-    <line class="edge" x1="520" y1="444" x2="105" y2="444" marker-end="url(#ar34)"/>
-    <text class="t-lbl" x="405" y="426" text-anchor="middle">message/send · page（text / image ≤10MB）</text>
-    <text class="t-lbl" x="312" y="456" text-anchor="middle">独立问诊消息 · 显示剩余时长 · 会话归属校验</text>
-
-    <line class="edge" x1="105" y1="486" x2="520" y2="486" marker-end="url(#ar34)"/>
-    <text class="t-lbla" x="312" y="480" text-anchor="middle">finish 结束（consulting → ended）</text>
-    <text class="t-lbl" x="312" y="498" text-anchor="middle">风险快照进入审核队列</text>
-
-    <rect class="frame" x="430" y="510" width="518" height="76" rx="6"/>
-    <rect x="430" y="510" width="90" height="17" rx="4" fill="var(--bg2)" stroke="#B9CCB9"/>
-    <text class="t-lblr" x="475" y="522" text-anchor="middle">超时退款</text>
-    <rect class="nd-job" x="610" y="532" width="250" height="28" rx="6"/>
-    <text class="t-codec" x="735" y="550" text-anchor="middle">ConsultAcceptTimeoutRefundJob</text>
-    <text class="t-lbl" x="689" y="576" text-anchor="middle">待接诊 >10 min：原子标记「已超时」＋创建唯一退款，重试不得重复退款</text>
-
-    <rect class="frame" x="430" y="594" width="518" height="76" rx="6"/>
-    <rect x="430" y="594" width="90" height="17" rx="4" fill="var(--bg2)" stroke="#B9CCB9"/>
-    <text class="t-lblp" x="475" y="606" text-anchor="middle">自动结束</text>
-    <rect class="nd-job" x="610" y="616" width="250" height="28" rx="6"/>
-    <text class="t-codec" x="735" y="634" text-anchor="middle">ConsultAutoFinishJob</text>
-    <text class="t-lbl" x="689" y="660" text-anchor="middle">expiresAt 到期且仍问诊中：幂等转「已结束」，不退款、不覆盖人工结束</text>
+    <!-- Row 1: setup -->
+    <rect class="nd" x="20" y="30" width="120" height="44" rx="8"/>
+    <text class="t-title" x="80" y="48" text-anchor="middle">医生设在线</text>
+    <text class="t-code" x="80" y="64" text-anchor="middle">status/update</text>
+    <line class="edge" x1="140" y1="52" x2="170" y2="52" marker-end="url(#ar34)"/>
+    <rect class="nd" x="170" y="30" width="140" height="44" rx="8"/>
+    <text class="t-title" x="240" y="48" text-anchor="middle">患者选医生</text>
+    <text class="t-code" x="240" y="64" text-anchor="middle">online/page · 主诉≤500字</text>
+    <line class="edge" x1="310" y1="52" x2="340" y2="52" marker-end="url(#ar34)"/>
+    <rect class="nd" x="340" y="30" width="140" height="44" rx="8"/>
+    <text class="t-title" x="410" y="48" text-anchor="middle">预创建问诊单</text>
+    <text class="t-code" x="410" y="64" text-anchor="middle">requestId 幂等 · 禁抢单</text>
+    <line class="edge" x1="480" y1="52" x2="510" y2="52" marker-end="url(#ar34)"/>
+    <rect class="nd-fill" x="510" y="30" width="120" height="44" rx="8"/>
+    <text class="t-w" x="570" y="48" text-anchor="middle">支付确认</text>
+    <text x="570" y="64" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">confirmPaid · 待接诊</text>
+    <line class="edge" x1="630" y1="52" x2="660" y2="52" marker-end="url(#ar34)"/>
+    <polygon points="660,52 700,20 740,52 700,84" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="700" y="48" text-anchor="middle" style="font-size:11px">10min</text>
+    <text class="t-sub" x="700" y="64" text-anchor="middle" style="font-size:10px">内接诊?</text>
+    <!-- Yes: accept -->
+    <line class="edge" x1="740" y1="52" x2="780" y2="52" marker-end="url(#ar34)"/>
+    <text class="t-lbla" x="760" y="44" text-anchor="middle" style="font-size:10px">是</text>
+    <rect class="nd" x="780" y="30" width="120" height="44" rx="8"/>
+    <text class="t-title" x="840" y="48" text-anchor="middle">接诊 + 计时</text>
+    <text class="t-code" x="840" y="64" text-anchor="middle">startAt + expiresAt</text>
+    <line class="edge" x1="840" y1="74" x2="840" y2="110" marker-end="url(#ar34)"/>
+    <rect class="nd" x="780" y="110" width="120" height="44" rx="8"/>
+    <text class="t-title" x="840" y="128" text-anchor="middle">问诊中</text>
+    <text class="t-code" x="840" y="144" text-anchor="middle">consulting · 默认120min</text>
+    <line class="edge" x1="780" y1="132" x2="710" y2="132" marker-end="url(#ar34)"/>
+    <rect class="nd" x="580" y="110" width="130" height="44" rx="8"/>
+    <text class="t-title" x="645" y="128" text-anchor="middle">图文消息</text>
+    <text class="t-code" x="645" y="144" text-anchor="middle">text / image ≤10MB</text>
+    <path class="edge" d="M710,132 L780,132" stroke="#7E9686" stroke-width="1.5" fill="none"/>
+    <!-- End diamond -->
+    <path class="edge" d="M840,154 L840,190 L760,190" marker-end="url(#ar34)"/>
+    <polygon points="710,190 750,158 790,190 750,222" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="750" y="186" text-anchor="middle" style="font-size:11px">结束?</text>
+    <text class="t-sub" x="750" y="202" text-anchor="middle" style="font-size:10px">主动/到期</text>
+    <!-- Manual end -->
+    <path class="edge" d="M710,190 L680,190 L680,190" marker-end="url(#ar34)"/>
+    <rect class="nd" x="550" y="168" width="130" height="44" rx="8"/>
+    <text class="t-title" x="615" y="186" text-anchor="middle">结束问诊</text>
+    <text class="t-code" x="615" y="202" text-anchor="middle">ended · 风险审核</text>
+    <path class="edge" d="M680,190 L680,190 L615,190 L615,212" marker-end="url(#ar34)" style="opacity:0.5"/>
+    <text class="t-lbla" x="690" y="182" text-anchor="middle" style="font-size:10px">主动</text>
+    <!-- Auto finish -->
+    <path class="edge-r" d="M790,190 L830,190 L830,250 L760,250" marker-end="url(#ar34)"/>
+    <text class="t-lblr" x="820" y="220" text-anchor="middle" style="font-size:10px">到期</text>
+    <rect class="nd-warn" x="630" y="228" width="130" height="44" rx="8"/>
+    <text class="t-lblw" x="695" y="246" text-anchor="middle">自动结束</text>
+    <text x="695" y="262" text-anchor="middle" style="font-size:10px;fill:var(--ink)">AutoFinishJob · 不退款</text>
+    <!-- No: timeout refund -->
+    <path class="edge-r" d="M700,84 L700,120 L300,120 L300,280" stroke="#B42318" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar34)"/>
+    <text class="t-lblr" x="500" y="112" text-anchor="middle" style="fill:var(--danger)">否 · 超时未接诊</text>
+    <rect class="nd-warn" x="235" y="280" width="140" height="44" rx="8"/>
+    <text class="t-lblw" x="305" y="298" text-anchor="middle">自动退款</text>
+    <text x="305" y="314" text-anchor="middle" style="font-size:10px;fill:var(--ink)">AcceptTimeoutRefundJob</text>
+    <!-- Cancel before start -->
+    <path class="edge" d="M510,52 L480,52 L480,280 L440,280" stroke="#B54708" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar34)"/>
+    <text class="t-lblr" x="460" y="200" text-anchor="middle" style="fill:var(--warn);font-size:10px">开始前取消→退款</text>
+    <text class="t-lbl" x="20" y="350" style="fill:var(--muted);font-size:10.5px">在线状态仅用于问诊，不影响排班；「已退款」不作为问诊主状态；开始后主动结束不自动退款</text>
   </svg>
   <div class="fig-notes">
-    <span class="mono" style="font-size:11px">CONSULT_ACCEPT_TIMEOUT:{consultId}:{responseDeadlineAt}</span>
-    <span class="mono" style="font-size:11px">CONSULT_AUTO_FINISH:{consultId}:{expiresAt}</span>
-    <span>开始前取消 → 原路退款；开始后主动结束 → 不自动退款；「已退款」不作为问诊主状态</span>
+    <span class="mono" style="font-size:11px">ACCEPT_TIMEOUT:{consultId}:{responseDeadlineAt}</span>
+    <span class="mono" style="font-size:11px">AUTO_FINISH:{consultId}:{expiresAt}</span>
+    <span><i style="background:var(--accent)"></i>问诊中</span>
+    <span><i style="background:var(--warn)"></i>自动结束</span>
+    <span><i style="background:var(--danger)"></i>超时退款</span>
   </div>
 </figure>
 
