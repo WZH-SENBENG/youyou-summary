@@ -1,0 +1,4 @@
+.gh-config/
+gh-setup.ps1
+pages-setup.ps1
+net-test.ps1
