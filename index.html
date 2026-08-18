@@ -519,14 +519,14 @@ footer .foot-note{max-width:860px}
     <text class="t-title" x="850" y="308" text-anchor="middle">支付宝沙箱收银台</text>
     <text class="t-sub" x="850" y="326" text-anchor="middle">返回 payParams · 患者支付</text>
 
-    <path class="edge" d="M850,342 L850,396 L732,396" marker-end="url(#ar32)"/>
+    <path class="edge" d="M850,342 L850,392 L756,392" marker-end="url(#ar32)"/>
 
-    <rect class="nd" x="524" y="368" width="208" height="56" rx="7"/>
-    <text class="t-title" x="628" y="390" text-anchor="middle">异步回调 notify</text>
-    <text class="t-code" x="628" y="408" text-anchor="middle">验签 · 幂等 PAY_NOTIFY:{orderNo}</text>
+    <rect class="nd" x="560" y="368" width="196" height="48" rx="7"/>
+    <text class="t-title" x="658" y="390" text-anchor="middle">异步回调 notify</text>
+    <text class="t-code" x="658" y="408" text-anchor="middle">验签 · 幂等 PAY_NOTIFY:{orderNo}</text>
 
-    <line class="edge" x1="628" y1="424" x2="628" y2="430" marker-end="url(#ar32)"/>
-    <line class="edge" x1="628" y1="342" x2="628" y2="430" marker-end="url(#ar32)" stroke-opacity="0"/>
+    <line class="edge" x1="540" y1="342" x2="540" y2="430" marker-end="url(#ar32)"/>
+    <line class="edge" x1="720" y1="416" x2="720" y2="430" marker-end="url(#ar32)"/>
     <rect class="nd" x="524" y="430" width="208" height="52" rx="7"/>
     <text class="t-title" x="628" y="451" text-anchor="middle">支付单 → paid</text>
     <text class="t-sub" x="628" y="469" text-anchor="middle">支付单/业务单状态机 · 可补偿</text>
@@ -562,71 +562,70 @@ footer .foot-note{max-width:860px}
 <figure class="fig">
   <figcaption><span class="fig-no">图 3-3</span>预约挂号流程：锁号 → 支付 → 确认 → 超时释放</figcaption>
   <div class="fig-sub">排班是预约资源，不代表医生在线问诊状态；患者按城市→医院→科室→医生→号源逐级选择；所有请求经 gateway /app-api 转发。</div>
-  <svg class="figsvg" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="预约挂号流程">
+  <svg class="figsvg" viewBox="0 0 960 462" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="预约挂号流程">
     <defs><marker id="ar33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9686"/></marker></defs>
-    <!-- Row 1: main flow -->
-    <rect class="nd" x="20" y="30" width="130" height="48" rx="8"/>
-    <text class="t-title" x="85" y="50" text-anchor="middle">查询号源</text>
-    <text class="t-code" x="85" y="68" text-anchor="middle">schedule/list</text>
-    <line class="edge" x1="150" y1="54" x2="180" y2="54" marker-end="url(#ar33)"/>
-    <rect class="nd" x="180" y="30" width="150" height="48" rx="8"/>
-    <text class="t-title" x="255" y="50" text-anchor="middle">预创建单 + 锁号</text>
-    <text class="t-code" x="255" y="68" text-anchor="middle">15min · requestId 幂等</text>
-    <line class="edge" x1="330" y1="54" x2="360" y2="54" marker-end="url(#ar33)"/>
-    <rect class="nd" x="360" y="30" width="130" height="48" rx="8"/>
-    <text class="t-title" x="425" y="50" text-anchor="middle">创建支付单</text>
-    <text class="t-code" x="425" y="68" text-anchor="middle">pay/order/create</text>
-    <line class="edge" x1="490" y1="54" x2="520" y2="54" marker-end="url(#ar33)"/>
-    <polygon points="520,54 560,22 600,54 560,86" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
-    <text class="t-title" x="560" y="50" text-anchor="middle" style="font-size:12px">渠道?</text>
-    <text class="t-sub" x="560" y="66" text-anchor="middle" style="font-size:10px">channel</text>
-    <!-- Branch: balance -->
-    <path class="edge" d="M520,54 L510,54 L510,120 L560,120 L600,120" marker-end="url(#ar33)"/>
-    <text class="t-lbla" x="530" y="100" text-anchor="middle" style="font-size:10px">余额</text>
-    <rect class="nd-fill" x="600" y="96" width="130" height="48" rx="8"/>
-    <text class="t-w" x="665" y="116" text-anchor="middle">同步扣款</text>
-    <text x="665" y="134" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">Seata AT 全局事务</text>
-    <!-- Branch: alipay -->
-    <path class="edge" d="M600,54 L640,54 L640,120 L600,120" stroke="#175CD3" stroke-width="1.5" fill="none" marker-end="url(#ar33)"/>
-    <text class="t-lble" x="620" y="48" text-anchor="middle" style="font-size:10px">支付宝</text>
-    <rect class="nd" x="600" y="160" width="130" height="48" rx="8"/>
-    <text class="t-title" x="665" y="180" text-anchor="middle">沙箱收银台</text>
-    <text class="t-sub" x="665" y="198" text-anchor="middle">异步 notify 验签</text>
-    <path class="edge" d="M665,160 L665,144 L730,144 L730,120 L730,120" stroke="#7E9686" stroke-width="1.5" fill="none" marker-end="url(#ar33)"/>
-    <text class="t-code" x="755" y="140" text-anchor="middle" style="font-size:10px">PAY_NOTIFY:{orderNo}</text>
-    <!-- Merge to payment success check -->
-    <path class="edge" d="M730,120 L780,120 L780,54 L600,54" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#ar33)" style="opacity:0.5"/>
-    <line class="edge" x1="600" y1="54" x2="640" y2="54" marker-end="url(#ar33)" style="opacity:0"/>
-    <!-- Payment result diamond -->
-    <line class="edge" x1="640" y1="54" x2="670" y2="54" marker-end="url(#ar33)" style="opacity:0"/>
-    <!-- Actually let me redo: from balance/alipay merge to success check -->
-    <!-- Success path -->
-    <path class="edge" d="M665,96 L665,80 L760,80 L760,54 L640,54" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
-    <polygon points="640,54 680,22 720,54 680,86" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
-    <text class="t-title" x="680" y="50" text-anchor="middle" style="font-size:11px">成功?</text>
-    <!-- Yes -->
-    <line class="edge" x1="720" y1="54" x2="770" y2="54" marker-end="url(#ar33)"/>
-    <text class="t-lbla" x="745" y="46" text-anchor="middle" style="font-size:10px">是</text>
-    <rect class="nd-fill" x="770" y="30" width="130" height="48" rx="8"/>
-    <text class="t-w" x="835" y="50" text-anchor="middle">确认预约</text>
-    <text x="835" y="68" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">「已预约」✓</text>
-    <line class="edge" x1="835" y1="78" x2="835" y2="110" marker-end="url(#ar33)"/>
-    <rect class="nd" x="770" y="110" width="130" height="44" rx="8" style="opacity:0.65"/>
-    <text class="t-title" x="835" y="128" text-anchor="middle" style="fill:var(--muted)">完成/爽约</text>
-    <text class="t-sub" x="835" y="144" text-anchor="middle" style="fill:var(--muted)">运营人工标记</text>
-    <!-- No/timeout -->
-    <path class="edge-r" d="M680,86 L680,230 L520,230 L520,280" marker-end="url(#ar33)"/>
-    <text class="t-lblr" x="580" y="222" text-anchor="middle">否 / 超时</text>
-    <rect class="nd-warn" x="450" y="280" width="140" height="44" rx="8"/>
-    <text class="t-lblw" x="520" y="298" text-anchor="middle">释放号源 + 关单</text>
-    <text x="520" y="314" text-anchor="middle" style="font-size:10px;fill:var(--ink)">SlotReleaseJob · 幂等</text>
-    <!-- Cancel before visit -->
-    <path class="edge" d="M770,54 L740,54 L740,230 L620,230 L620,280" stroke="#B54708" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar33)"/>
-    <text class="t-lblr" x="680" y="222" text-anchor="middle" style="fill:var(--warn)">就诊前取消</text>
-    <rect class="nd-warn" x="620" y="280" width="130" height="44" rx="8" style="opacity:0.8"/>
-    <text class="t-lblw" x="685" y="298" text-anchor="middle">全额退款</text>
-    <text x="685" y="314" text-anchor="middle" style="font-size:10px;fill:var(--ink)">原路退回</text>
-    <text class="t-lbl" x="20" y="320" style="fill:var(--muted);font-size:10.5px">金额只取服务端业务单；前端跳转 ≠ 支付成功，以回调或 order/status 为准</text>
+    <!-- 主流程 -->
+    <rect class="nd" x="20" y="40" width="110" height="48" rx="8"/>
+    <text class="t-title" x="75" y="60" text-anchor="middle">查询号源</text>
+    <text class="t-code" x="75" y="78" text-anchor="middle">schedule/list</text>
+    <line class="edge" x1="130" y1="64" x2="160" y2="64" marker-end="url(#ar33)"/>
+    <rect class="nd" x="160" y="40" width="140" height="48" rx="8"/>
+    <text class="t-title" x="230" y="60" text-anchor="middle">预创建单＋锁号</text>
+    <text class="t-code" x="230" y="78" text-anchor="middle">15 min · requestId 幂等</text>
+    <line class="edge" x1="300" y1="64" x2="330" y2="64" marker-end="url(#ar33)"/>
+    <rect class="nd" x="330" y="40" width="120" height="48" rx="8"/>
+    <text class="t-title" x="390" y="60" text-anchor="middle">创建支付单</text>
+    <text class="t-code" x="390" y="78" text-anchor="middle">pay/order/create</text>
+    <line class="edge" x1="450" y1="64" x2="474" y2="64" marker-end="url(#ar33)"/>
+    <polygon points="474,64 520,32 566,64 520,96" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="520" y="60" text-anchor="middle" style="font-size:12px">渠道?</text>
+    <text class="t-sub" x="520" y="76" text-anchor="middle" style="font-size:10px">channel</text>
+    <!-- 余额分支 -->
+    <path class="edge" d="M520,96 L520,126" marker-end="url(#ar33)"/>
+    <text class="t-lbla" x="534" y="116" style="font-size:10px">余额</text>
+    <rect class="nd-fill" x="440" y="126" width="140" height="48" rx="8"/>
+    <text class="t-w" x="510" y="146" text-anchor="middle">余额同步扣款</text>
+    <text x="510" y="164" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">Seata AT 全局事务</text>
+    <!-- 支付宝分支 -->
+    <path class="edge" d="M566,64 L695,64 L695,126" marker-end="url(#ar33)"/>
+    <text class="t-lble" x="632" y="54" text-anchor="middle" style="font-size:10px">支付宝</text>
+    <rect class="nd" x="620" y="126" width="150" height="48" rx="8"/>
+    <text class="t-title" x="695" y="146" text-anchor="middle">沙箱收银台</text>
+    <text class="t-sub" x="695" y="164" text-anchor="middle">跳转支付 · 返回 payParams</text>
+    <line class="edge" x1="770" y1="150" x2="800" y2="150" marker-end="url(#ar33)"/>
+    <rect class="nd" x="800" y="126" width="140" height="48" rx="8"/>
+    <text class="t-title" x="870" y="146" text-anchor="middle">异步回调验签</text>
+    <text class="t-code" x="870" y="164" text-anchor="middle">PAY_NOTIFY:{orderNo}</text>
+    <!-- 汇合：支付结果 -->
+    <path class="edge" d="M510,174 L510,216" marker-end="url(#ar33)"/>
+    <path class="edge" d="M870,174 L870,250 L566,250" marker-end="url(#ar33)"/>
+    <polygon points="454,250 510,216 566,250 510,284" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="510" y="246" text-anchor="middle" style="font-size:12px">成功?</text>
+    <text class="t-sub" x="510" y="262" text-anchor="middle" style="font-size:10px">支付结果</text>
+    <!-- 否 / 超时 -->
+    <path class="edge-r" d="M454,250 L380,250" marker-end="url(#ar33)"/>
+    <text class="t-lblr" x="414" y="240" text-anchor="middle">否 / 超时</text>
+    <rect class="nd-warn" x="220" y="228" width="160" height="44" rx="8"/>
+    <text class="t-lblw" x="300" y="246" text-anchor="middle">释放号源＋关单</text>
+    <text x="300" y="262" text-anchor="middle" style="font-size:10px;fill:var(--ink)">SlotReleaseJob · 幂等</text>
+    <!-- 是 → 确认预约 -->
+    <path class="edge" d="M510,284 L510,316" marker-end="url(#ar33)"/>
+    <text class="t-lbla" x="524" y="306" style="font-size:10px">是</text>
+    <rect class="nd-fill" x="440" y="316" width="140" height="44" rx="8"/>
+    <text class="t-w" x="510" y="336" text-anchor="middle">确认预约</text>
+    <text x="510" y="352" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">「已预约」✓</text>
+    <!-- 终点 -->
+    <path class="edge" d="M510,360 L510,392" marker-end="url(#ar33)"/>
+    <rect class="nd" x="450" y="392" width="120" height="44" rx="8" style="opacity:0.65"/>
+    <text class="t-title" x="510" y="410" text-anchor="middle" style="fill:var(--muted)">完成 / 爽约</text>
+    <text class="t-sub" x="510" y="426" text-anchor="middle" style="fill:var(--muted)">运营人工标记</text>
+    <!-- 就诊前取消 -->
+    <path class="edge" d="M470,360 L470,376 L310,376 L310,392" stroke="#B54708" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar33)"/>
+    <text class="t-lblr" x="386" y="368" text-anchor="middle" style="fill:var(--warn)">就诊前取消</text>
+    <rect class="nd-warn" x="230" y="392" width="160" height="44" rx="8"/>
+    <text class="t-lblw" x="310" y="410" text-anchor="middle">全额退款</text>
+    <text x="310" y="426" text-anchor="middle" style="font-size:10px;fill:var(--ink)">原路退回 · 不留有效预约</text>
+    <text class="t-lbl" x="20" y="452" style="fill:var(--muted);font-size:10.5px">金额只取服务端业务单；前端跳转 ≠ 支付成功，以异步回调或 order/status 为准</text>
   </svg>
   <div class="fig-notes">
     <span><i style="background:var(--accent)"></i>已预约</span>
@@ -640,71 +639,71 @@ footer .foot-note{max-width:860px}
 <figure class="fig">
   <figcaption><span class="fig-no">图 3-4</span>在线问诊流程：选医生 → 支付 → 接诊计时 → 超时退款 / 自动结束</figcaption>
   <div class="fig-sub">患者选医生并支付问诊费后才进入待接诊列表，禁止医生抢单；问诊消息独立建模，不复用 AI 聊天接口；医生端 platform=DOCTOR 登录。</div>
-  <svg class="figsvg" viewBox="0 0 960 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="在线问诊流程">
+  <svg class="figsvg" viewBox="0 0 960 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="在线问诊流程">
     <defs><marker id="ar34" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9686"/></marker></defs>
-    <!-- Row 1: setup -->
-    <rect class="nd" x="20" y="30" width="120" height="44" rx="8"/>
-    <text class="t-title" x="80" y="48" text-anchor="middle">医生设在线</text>
-    <text class="t-code" x="80" y="64" text-anchor="middle">status/update</text>
-    <line class="edge" x1="140" y1="52" x2="170" y2="52" marker-end="url(#ar34)"/>
-    <rect class="nd" x="170" y="30" width="140" height="44" rx="8"/>
-    <text class="t-title" x="240" y="48" text-anchor="middle">患者选医生</text>
-    <text class="t-code" x="240" y="64" text-anchor="middle">online/page · 主诉≤500字</text>
-    <line class="edge" x1="310" y1="52" x2="340" y2="52" marker-end="url(#ar34)"/>
-    <rect class="nd" x="340" y="30" width="140" height="44" rx="8"/>
-    <text class="t-title" x="410" y="48" text-anchor="middle">预创建问诊单</text>
-    <text class="t-code" x="410" y="64" text-anchor="middle">requestId 幂等 · 禁抢单</text>
-    <line class="edge" x1="480" y1="52" x2="510" y2="52" marker-end="url(#ar34)"/>
-    <rect class="nd-fill" x="510" y="30" width="120" height="44" rx="8"/>
-    <text class="t-w" x="570" y="48" text-anchor="middle">支付确认</text>
-    <text x="570" y="64" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">confirmPaid · 待接诊</text>
-    <line class="edge" x1="630" y1="52" x2="660" y2="52" marker-end="url(#ar34)"/>
-    <polygon points="660,52 700,20 740,52 700,84" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
-    <text class="t-title" x="700" y="48" text-anchor="middle" style="font-size:11px">10min</text>
-    <text class="t-sub" x="700" y="64" text-anchor="middle" style="font-size:10px">内接诊?</text>
-    <!-- Yes: accept -->
-    <line class="edge" x1="740" y1="52" x2="780" y2="52" marker-end="url(#ar34)"/>
-    <text class="t-lbla" x="760" y="44" text-anchor="middle" style="font-size:10px">是</text>
-    <rect class="nd" x="780" y="30" width="120" height="44" rx="8"/>
-    <text class="t-title" x="840" y="48" text-anchor="middle">接诊 + 计时</text>
-    <text class="t-code" x="840" y="64" text-anchor="middle">startAt + expiresAt</text>
-    <line class="edge" x1="840" y1="74" x2="840" y2="110" marker-end="url(#ar34)"/>
-    <rect class="nd" x="780" y="110" width="120" height="44" rx="8"/>
-    <text class="t-title" x="840" y="128" text-anchor="middle">问诊中</text>
-    <text class="t-code" x="840" y="144" text-anchor="middle">consulting · 默认120min</text>
-    <line class="edge" x1="780" y1="132" x2="710" y2="132" marker-end="url(#ar34)"/>
-    <rect class="nd" x="580" y="110" width="130" height="44" rx="8"/>
-    <text class="t-title" x="645" y="128" text-anchor="middle">图文消息</text>
-    <text class="t-code" x="645" y="144" text-anchor="middle">text / image ≤10MB</text>
-    <path class="edge" d="M710,132 L780,132" stroke="#7E9686" stroke-width="1.5" fill="none"/>
-    <!-- End diamond -->
-    <path class="edge" d="M840,154 L840,190 L760,190" marker-end="url(#ar34)"/>
-    <polygon points="710,190 750,158 790,190 750,222" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
-    <text class="t-title" x="750" y="186" text-anchor="middle" style="font-size:11px">结束?</text>
-    <text class="t-sub" x="750" y="202" text-anchor="middle" style="font-size:10px">主动/到期</text>
-    <!-- Manual end -->
-    <path class="edge" d="M710,190 L680,190 L680,190" marker-end="url(#ar34)"/>
-    <rect class="nd" x="550" y="168" width="130" height="44" rx="8"/>
-    <text class="t-title" x="615" y="186" text-anchor="middle">结束问诊</text>
-    <text class="t-code" x="615" y="202" text-anchor="middle">ended · 风险审核</text>
-    <path class="edge" d="M680,190 L680,190 L615,190 L615,212" marker-end="url(#ar34)" style="opacity:0.5"/>
-    <text class="t-lbla" x="690" y="182" text-anchor="middle" style="font-size:10px">主动</text>
-    <!-- Auto finish -->
-    <path class="edge-r" d="M790,190 L830,190 L830,250 L760,250" marker-end="url(#ar34)"/>
-    <text class="t-lblr" x="820" y="220" text-anchor="middle" style="font-size:10px">到期</text>
-    <rect class="nd-warn" x="630" y="228" width="130" height="44" rx="8"/>
-    <text class="t-lblw" x="695" y="246" text-anchor="middle">自动结束</text>
-    <text x="695" y="262" text-anchor="middle" style="font-size:10px;fill:var(--ink)">AutoFinishJob · 不退款</text>
-    <!-- No: timeout refund -->
-    <path class="edge-r" d="M700,84 L700,120 L300,120 L300,280" stroke="#B42318" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar34)"/>
-    <text class="t-lblr" x="500" y="112" text-anchor="middle" style="fill:var(--danger)">否 · 超时未接诊</text>
-    <rect class="nd-warn" x="235" y="280" width="140" height="44" rx="8"/>
-    <text class="t-lblw" x="305" y="298" text-anchor="middle">自动退款</text>
-    <text x="305" y="314" text-anchor="middle" style="font-size:10px;fill:var(--ink)">AcceptTimeoutRefundJob</text>
-    <!-- Cancel before start -->
-    <path class="edge" d="M510,52 L480,52 L480,280 L440,280" stroke="#B54708" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar34)"/>
-    <text class="t-lblr" x="460" y="200" text-anchor="middle" style="fill:var(--warn);font-size:10px">开始前取消→退款</text>
-    <text class="t-lbl" x="20" y="350" style="fill:var(--muted);font-size:10.5px">在线状态仅用于问诊，不影响排班；「已退款」不作为问诊主状态；开始后主动结束不自动退款</text>
+    <!-- 主流程 -->
+    <rect class="nd" x="20" y="36" width="120" height="44" rx="8"/>
+    <text class="t-title" x="80" y="54" text-anchor="middle">医生设在线</text>
+    <text class="t-code" x="80" y="70" text-anchor="middle">status/update · 仅问诊</text>
+    <line class="edge" x1="140" y1="58" x2="164" y2="58" marker-end="url(#ar34)"/>
+    <rect class="nd" x="164" y="36" width="140" height="44" rx="8"/>
+    <text class="t-title" x="234" y="54" text-anchor="middle">患者选医生</text>
+    <text class="t-code" x="234" y="70" text-anchor="middle">online/page · 主诉≤500字</text>
+    <line class="edge" x1="304" y1="58" x2="328" y2="58" marker-end="url(#ar34)"/>
+    <rect class="nd" x="328" y="36" width="130" height="44" rx="8"/>
+    <text class="t-title" x="393" y="54" text-anchor="middle">预创建问诊单</text>
+    <text class="t-code" x="393" y="70" text-anchor="middle">requestId 幂等 · 禁抢单</text>
+    <line class="edge" x1="458" y1="58" x2="482" y2="58" marker-end="url(#ar34)"/>
+    <rect class="nd-fill" x="482" y="36" width="110" height="44" rx="8"/>
+    <text class="t-w" x="537" y="54" text-anchor="middle">支付确认</text>
+    <text x="537" y="70" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">confirmPaid · 待接诊</text>
+    <line class="edge" x1="592" y1="58" x2="620" y2="58" marker-end="url(#ar34)"/>
+    <polygon points="620,58 664,26 708,58 664,90" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="664" y="54" text-anchor="middle" style="font-size:11px">10min</text>
+    <text class="t-sub" x="664" y="70" text-anchor="middle" style="font-size:10px">内接诊?</text>
+    <!-- 是 → 接诊 -->
+    <line class="edge" x1="708" y1="58" x2="736" y2="58" marker-end="url(#ar34)"/>
+    <text class="t-lbla" x="722" y="48" text-anchor="middle" style="font-size:10px">是</text>
+    <rect class="nd" x="736" y="36" width="100" height="44" rx="8"/>
+    <text class="t-title" x="786" y="54" text-anchor="middle">接诊＋计时</text>
+    <text class="t-code" x="786" y="70" text-anchor="middle">startAt · expiresAt</text>
+    <path class="edge" d="M786,80 L786,106" marker-end="url(#ar34)"/>
+    <!-- 问诊中 ⇄ 图文消息 -->
+    <rect class="nd" x="726" y="106" width="120" height="44" rx="8"/>
+    <text class="t-title" x="786" y="124" text-anchor="middle">问诊中</text>
+    <text class="t-code" x="786" y="140" text-anchor="middle">consulting · 默认120min</text>
+    <rect class="nd" x="560" y="106" width="130" height="44" rx="8"/>
+    <text class="t-title" x="625" y="124" text-anchor="middle">图文消息</text>
+    <text class="t-code" x="625" y="140" text-anchor="middle">text / image ≤10MB</text>
+    <line class="edge" x1="690" y1="118" x2="726" y2="118" marker-end="url(#ar34)"/>
+    <line class="edge" x1="726" y1="138" x2="690" y2="138" marker-end="url(#ar34)"/>
+    <!-- 结束? -->
+    <path class="edge" d="M786,150 L786,164" marker-end="url(#ar34)"/>
+    <polygon points="742,196 786,164 830,196 786,228" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="786" y="192" text-anchor="middle" style="font-size:11px">结束?</text>
+    <text class="t-sub" x="786" y="208" text-anchor="middle" style="font-size:10px">方式</text>
+    <!-- 主动结束 -->
+    <path class="edge" d="M742,196 L610,196" marker-end="url(#ar34)"/>
+    <text class="t-lbla" x="676" y="186" text-anchor="middle" style="font-size:10px">主动</text>
+    <rect class="nd" x="480" y="174" width="130" height="44" rx="8"/>
+    <text class="t-title" x="545" y="192" text-anchor="middle">结束问诊</text>
+    <text class="t-code" x="545" y="208" text-anchor="middle">ended · 进风险审核</text>
+    <!-- 到期自动结束 -->
+    <path class="edge" d="M786,228 L786,256" marker-end="url(#ar34)"/>
+    <text class="t-lblr" x="798" y="248" style="font-size:10px">到期</text>
+    <rect class="nd-warn" x="700" y="256" width="130" height="44" rx="8"/>
+    <text class="t-lblw" x="765" y="274" text-anchor="middle">自动结束</text>
+    <text x="765" y="290" text-anchor="middle" style="font-size:10px;fill:var(--ink)">AutoFinishJob · 不退款</text>
+    <!-- 否：10min 未接诊 -->
+    <path class="edge-r" d="M664,90 L664,98 L310,98 L310,256" stroke="#B42318" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar34)"/>
+    <text class="t-lblr" x="560" y="92" text-anchor="middle" style="fill:var(--danger)">否 · 10min 未接诊</text>
+    <rect class="nd-warn" x="240" y="256" width="140" height="44" rx="8"/>
+    <text class="t-lblw" x="310" y="274" text-anchor="middle">自动退款</text>
+    <text x="310" y="290" text-anchor="middle" style="font-size:10px;fill:var(--ink)">AcceptTimeoutRefundJob</text>
+    <!-- 开始前取消 -->
+    <path class="edge" d="M537,80 L537,98" stroke="#B54708" stroke-width="1.5" stroke-dasharray="5 3" fill="none"/>
+    <text class="t-lblr" x="420" y="92" text-anchor="middle" style="fill:var(--warn);font-size:10px">开始前取消 → 合流退款</text>
+    <text class="t-lbl" x="20" y="336" style="fill:var(--muted);font-size:10.5px">在线状态仅用于问诊，不影响排班；开始后主动结束不自动退款；「已退款」不作为问诊主状态</text>
   </svg>
   <div class="fig-notes">
     <span class="mono" style="font-size:11px">ACCEPT_TIMEOUT:{consultId}:{responseDeadlineAt}</span>
@@ -900,10 +899,11 @@ footer .foot-note{max-width:860px}
     <text class="t-sub" x="870" y="74" text-anchor="middle">仅 published 可见</text>
     <path class="edge-r" d="M560,92 L560,140 L85,140 L85,84" marker-end="url(#ar38)" stroke-dasharray="5 3"/>
     <text class="t-lblr" x="300" y="132" text-anchor="middle">驳回 · 退回草稿修改</text>
-    <path class="edge" d="M705,84 L705,120 L840,120 L840,84" stroke="#B54708" stroke-width="1.5" fill="none" marker-end="url(#ar38)"/>
-    <text class="t-lblr" x="775" y="112" text-anchor="middle" style="fill:var(--warn)">下架</text>
-    <rect class="nd-warn" x="775" y="120" width="130" height="0" rx="8" style="stroke:none"/>
-    <text x="840" y="112" text-anchor="middle" style="font-size:10.5px;fill:var(--warn)">→ taken_down</text>
+    <path class="edge" d="M705,84 L705,140" stroke="#B54708" stroke-width="1.5" fill="none" marker-end="url(#ar38)"/>
+    <text class="t-lblr" x="722" y="118" style="fill:var(--warn)">下架</text>
+    <rect class="nd-warn" x="640" y="140" width="130" height="48" rx="8"/>
+    <text class="t-lblw" x="705" y="158" text-anchor="middle">已下架</text>
+    <text x="705" y="176" text-anchor="middle" style="font-size:10px;fill:var(--ink)">taken_down · 重发需再审</text>
   </svg>
   <div class="fig-notes">
     <span><i style="background:var(--accent)"></i>已发布（患者可见）</span>
@@ -929,7 +929,7 @@ footer .foot-note{max-width:860px}
     <text class="t-title" x="75" y="138" text-anchor="middle">退款申请</text>
     <text class="t-code" x="75" y="152" text-anchor="middle">refund_req</text>
     <path class="edge" d="M130,40 L160,40 L160,90 L200,90" marker-end="url(#ar39)"/>
-    <path class="edge" d="M130,90 L160,90 L160,90 L200,90" marker-end="url(#ar39)"/>
+    <path class="edge" d="M130,90 L200,90" marker-end="url(#ar39)"/>
     <path class="edge" d="M130,140 L160,140 L160,90 L200,90" marker-end="url(#ar39)"/>
     <rect class="nd-fill" x="200" y="66" width="120" height="48" rx="8"/>
     <text class="t-w" x="260" y="86" text-anchor="middle">生成工单</text>
@@ -946,8 +946,8 @@ footer .foot-note{max-width:860px}
     <rect class="nd-warn" x="600" y="148" width="140" height="44" rx="8"/>
     <text class="t-lblw" x="670" y="166" text-anchor="middle">调支付服务退款</text>
     <text x="670" y="182" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">pay/refund · 原路退回</text>
-    <path class="edge" d="M740,170 L780,170 L780,90 L580,90" stroke="#7E9686" stroke-width="1.5" fill="none" marker-end="url(#ar39)"/>
-    <text class="t-lbla" x="780" y="135" text-anchor="middle" style="font-size:10px">退款结果</text>
+    <path class="edge" d="M670,148 L670,114" marker-end="url(#ar39)"/>
+    <text class="t-lbla" x="688" y="136" style="font-size:10px">退款结果</text>
     <line class="edge" x1="580" y1="90" x2="620" y2="90" marker-end="url(#ar39)"/>
     <text class="t-lbla" x="600" y="82" text-anchor="middle" style="font-size:10px">否</text>
     <rect class="nd" x="620" y="66" width="120" height="48" rx="8"/>
@@ -1011,8 +1011,8 @@ footer .foot-note{max-width:860px}
     <rect class="nd" x="620" y="174" width="130" height="48" rx="8"/>
     <text class="t-title" x="685" y="194" text-anchor="middle">随访打卡</text>
     <text class="t-sub" x="685" y="212" text-anchor="middle">二期功能</text>
-    <path class="edge" d="M750,50 L800,50 L800,124 L770,124" stroke="#6941C6" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar310)"/>
-    <path class="edge" d="M750,198 L800,198 L800,124 L770,124" stroke="#6941C6" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar310)"/>
+    <path class="edge" d="M750,50 L785,50 L785,100" stroke="#6941C6" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar310)"/>
+    <path class="edge" d="M750,198 L785,198 L785,148" stroke="#6941C6" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar310)"/>
     <rect class="nd" x="770" y="100" width="120" height="48" rx="8" style="opacity:0.6"/>
     <text class="t-title" x="830" y="120" text-anchor="middle" style="fill:var(--purple)">AI 周报</text>
     <text class="t-sub" x="830" y="138" text-anchor="middle" style="fill:var(--purple)">二期 · RPC</text>
@@ -1050,9 +1050,8 @@ footer .foot-note{max-width:860px}
     <polygon points="610,60 650,28 690,60 650,92" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
     <text class="t-title" x="650" y="56" text-anchor="middle" style="font-size:12px">审核?</text>
     <text class="t-sub" x="650" y="72" text-anchor="middle" style="font-size:10px">结果</text>
-    <path class="edge-r" d="M610,60 L515,60 L515,84" stroke="#B42318" stroke-width="1.5" fill="none" marker-end="url(#ar311)"/>
-    <text class="t-lblr" x="560" y="52" text-anchor="middle" style="fill:var(--danger)">驳回</text>
-    <text class="t-lblr" x="515" y="100" text-anchor="middle" style="font-size:10px">退回修改</text>
+    <path class="edge-r" d="M650,92 L650,110 L515,110 L515,84" stroke="#B42318" stroke-width="1.5" fill="none" marker-end="url(#ar311)"/>
+    <text class="t-lblr" x="585" y="104" text-anchor="middle" style="fill:var(--danger)">驳回 · 退回修改</text>
     <line class="edge" x1="690" y1="60" x2="720" y2="60" marker-end="url(#ar311)"/>
     <text class="t-lbla" x="705" y="52" text-anchor="middle" style="font-size:10px">通过</text>
     <polygon points="720,60 760,28 800,60 760,92" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
@@ -1072,7 +1071,7 @@ footer .foot-note{max-width:860px}
     <rect class="nd" x="855" y="150" width="90" height="48" rx="8"/>
     <text class="t-title" x="900" y="170" text-anchor="middle" style="font-size:13px">AI 检索</text>
     <text class="t-sub" x="900" y="188" text-anchor="middle" style="font-size:10px">附来源</text>
-    <text class="t-lblr" x="650" y="120" text-anchor="middle" style="font-size:10.5px">未审核通过的知识不进入 RAG 索引</text>
+    <text class="t-lblr" x="650" y="132" text-anchor="middle" style="font-size:10.5px">未审核通过的知识不进入 RAG 索引</text>
     <text class="t-lbl" x="20" y="220" style="fill:var(--muted);font-size:10.5px">知识库 ≠ 科普文章，两条独立流；版本和生效/失效日期全程可追溯</text>
   </svg>
   <div class="fig-notes">
