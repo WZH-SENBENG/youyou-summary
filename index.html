@@ -864,245 +864,216 @@ footer .foot-note{max-width:860px}
 
 <h3>3.8 内容审核与发布 <span class="h3n">PRD §5 · 接口文档 §6 · 任务-王子豪 §二</span></h3>
 <figure class="fig">
-  <figcaption><span class="fig-no">图 3-8</span>内容审核与发布流：未审核内容不公开</figcaption>
+  <figcaption><span class="fig-no">图 3-8</span>内容审核与发布流程</figcaption>
   <div class="fig-sub">科普文章、AI 对话、报告解读、问诊风险记录均遵循「提交 → 审核专员复核 → 通过/驳回」回环；患者端只展示已发布且审核通过的内容。</div>
-  <svg class="figsvg" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="内容审核发布流">
+  <svg class="figsvg" viewBox="0 0 960 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="内容审核发布流程">
     <defs><marker id="ar38" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9686"/></marker></defs>
-    <!-- Lane labels -->
-    <text class="t-lbl" x="14" y="64" style="fill:var(--muted);font-size:10px">内容运营专员</text>
-    <text class="t-lbl" x="14" y="148" style="fill:var(--muted);font-size:10px">审核专员</text>
-    <text class="t-lbl" x="14" y="232" style="fill:var(--muted);font-size:10px">患者端</text>
-    <line x1="84" y1="20" x2="84" y2="280" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 3"/>
-    <!-- Flow -->
-    <rect class="nd" x="100" y="40" width="140" height="50" rx="8"/>
-    <text class="t-title" x="170" y="60" text-anchor="middle">创建/编辑文章</text>
-    <text class="t-code" x="170" y="78" text-anchor="middle">草稿 draft</text>
-    <line class="edge" x1="240" y1="65" x2="292" y2="65" marker-end="url(#ar38)"/>
-    <rect class="nd" x="292" y="40" width="140" height="50" rx="8"/>
-    <text class="t-title" x="362" y="60" text-anchor="middle">提交审核</text>
-    <text class="t-code" x="362" y="78" text-anchor="middle">pending_review</text>
-    <line class="edge" x1="362" y1="90" x2="362" y2="120" marker-end="url(#ar38)"/>
-    <rect class="nd" x="292" y="120" width="140" height="50" rx="8"/>
-    <text class="t-title" x="362" y="140" text-anchor="middle">AI 预审 + 人工复核</text>
-    <text class="t-sub" x="362" y="158" text-anchor="middle">reviewer 角色权限</text>
-    <!-- Branch: approve -->
-    <path class="edge" d="M432,138 L508,138 L508,60" marker-end="url(#ar38)"/>
-    <text class="t-lbla" x="468" y="130" text-anchor="middle">通过</text>
-    <rect class="nd-fill" x="508" y="40" width="140" height="50" rx="8"/>
-    <text class="t-w" x="578" y="60" text-anchor="middle">发布上线</text>
-    <text x="578" y="78" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">published</text>
-    <line class="edge" x1="578" y1="90" x2="578" y2="208" marker-end="url(#ar38)"/>
-    <rect class="nd" x="508" y="208" width="140" height="50" rx="8"/>
-    <text class="t-title" x="578" y="228" text-anchor="middle">患者端浏览</text>
-    <text class="t-sub" x="578" y="246" text-anchor="middle">仅 published 可见</text>
-    <!-- Branch: reject -->
-    <path class="edge-r" d="M292,138 L216,138 L216,90" marker-end="url(#ar38)"/>
-    <text class="t-lblr" x="254" y="130" text-anchor="middle">驳回</text>
-    <text class="t-lblr" x="216" y="34" text-anchor="middle" style="font-size:10px">退回草稿修改</text>
-    <!-- Take down -->
-    <path class="edge-r" d="M648,60 L724,60" marker-end="url(#ar38)"/>
-    <text class="t-lblr" x="686" y="52" text-anchor="middle">下架</text>
-    <rect class="nd-warn" x="724" y="40" width="140" height="50" rx="8"/>
-    <text class="t-lblw" x="794" y="60" text-anchor="middle">已下架</text>
-    <text x="794" y="78" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">taken_down</text>
-    <path class="edge" d="M794,90 L794,120 L362,120 L362,120" stroke-opacity="0.3"/>
-    <text class="t-lbla" x="578" y="112" text-anchor="middle" style="opacity:0.6">可重新提交审核</text>
-    <!-- Also applies to -->
-    <rect class="nd" x="100" y="120" width="140" height="50" rx="8" style="opacity:0.5"/>
-    <text class="t-title" x="170" y="140" text-anchor="middle" style="fill:var(--muted)">AI/报告/问诊</text>
-    <text class="t-sub" x="170" y="158" text-anchor="middle">审核回环同理</text>
-    <line class="edge" x1="240" y1="145" x2="292" y2="145" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect class="nd" x="20" y="36" width="130" height="48" rx="8"/>
+    <text class="t-title" x="85" y="56" text-anchor="middle">创建/编辑</text>
+    <text class="t-code" x="85" y="74" text-anchor="middle">draft 草稿</text>
+    <line class="edge" x1="150" y1="60" x2="180" y2="60" marker-end="url(#ar38)"/>
+    <rect class="nd" x="180" y="36" width="130" height="48" rx="8"/>
+    <text class="t-title" x="245" y="56" text-anchor="middle">提交审核</text>
+    <text class="t-code" x="245" y="74" text-anchor="middle">pending_review</text>
+    <line class="edge" x1="310" y1="60" x2="340" y2="60" marker-end="url(#ar38)"/>
+    <rect class="nd" x="340" y="36" width="150" height="48" rx="8"/>
+    <text class="t-title" x="415" y="56" text-anchor="middle">AI 预审 + 人工复核</text>
+    <text class="t-sub" x="415" y="74" text-anchor="middle">reviewer 权限</text>
+    <line class="edge" x1="490" y1="60" x2="520" y2="60" marker-end="url(#ar38)"/>
+    <polygon points="520,60 560,28 600,60 560,92" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="560" y="56" text-anchor="middle" style="font-size:12px">审核?</text>
+    <text class="t-sub" x="560" y="72" text-anchor="middle" style="font-size:10px">结果</text>
+    <line class="edge" x1="600" y1="60" x2="640" y2="60" marker-end="url(#ar38)"/>
+    <text class="t-lbla" x="620" y="52" text-anchor="middle">通过</text>
+    <rect class="nd-fill" x="640" y="36" width="130" height="48" rx="8"/>
+    <text class="t-w" x="705" y="56" text-anchor="middle">发布上线</text>
+    <text x="705" y="74" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">published</text>
+    <line class="edge" x1="770" y1="60" x2="800" y2="60" marker-end="url(#ar38)"/>
+    <rect class="nd" x="800" y="36" width="140" height="48" rx="8"/>
+    <text class="t-title" x="870" y="56" text-anchor="middle">患者端浏览</text>
+    <text class="t-sub" x="870" y="74" text-anchor="middle">仅 published 可见</text>
+    <path class="edge-r" d="M560,92 L560,140 L85,140 L85,84" marker-end="url(#ar38)" stroke-dasharray="5 3"/>
+    <text class="t-lblr" x="300" y="132" text-anchor="middle">驳回 · 退回草稿修改</text>
+    <path class="edge" d="M705,84 L705,120 L840,120 L840,84" stroke="#B54708" stroke-width="1.5" fill="none" marker-end="url(#ar38)"/>
+    <text class="t-lblr" x="775" y="112" text-anchor="middle" style="fill:var(--warn)">下架</text>
+    <rect class="nd-warn" x="775" y="120" width="130" height="0" rx="8" style="stroke:none"/>
+    <text x="840" y="112" text-anchor="middle" style="font-size:10.5px;fill:var(--warn)">→ taken_down</text>
   </svg>
   <div class="fig-notes">
     <span><i style="background:var(--accent)"></i>已发布（患者可见）</span>
-    <span><i style="background:var(--warn)"></i>下架（不可见）</span>
-    <span><i style="background:var(--danger)"></i>驳回（退回草稿）</span>
+    <span><i style="background:var(--warn)"></i>下架</span>
+    <span><i style="background:var(--danger)"></i>驳回退回</span>
     <span>审核对象：文章 · AI 对话 · 报告解读 · 问诊风险记录</span>
   </div>
 </figure>
 
 <h3>3.9 客服工单 <span class="h3n">PRD §5.5 · 任务-王子豪 §二</span></h3>
 <figure class="fig">
-  <figcaption><span class="fig-no">图 3-9</span>客服工单流：反馈 → 工单 → 回复 → 关闭</figcaption>
-  <div class="fig-sub">反馈、投诉、报告纠错、退款申请四类来源统一生成工单；客服专员回复后可关闭，退款申请单独走支付服务退款流程。</div>
-  <svg class="figsvg" viewBox="0 0 960 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="客服工单流">
+  <figcaption><span class="fig-no">图 3-9</span>客服工单流程</figcaption>
+  <div class="fig-sub">反馈、投诉、报告纠错、退款申请四类来源统一生成工单；客服回复后可关闭，退款申请旁路走支付服务退款流程。</div>
+  <svg class="figsvg" viewBox="0 0 960 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="客服工单流程">
     <defs><marker id="ar39" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9686"/></marker></defs>
-    <!-- Sources -->
-    <rect class="nd" x="20" y="30" width="120" height="44" rx="8"/>
-    <text class="t-title" x="80" y="48" text-anchor="middle">反馈/投诉</text>
-    <text class="t-code" x="80" y="64" text-anchor="middle">patient</text>
-    <rect class="nd" x="20" y="90" width="120" height="44" rx="8"/>
-    <text class="t-title" x="80" y="108" text-anchor="middle">报告纠错</text>
-    <text class="t-code" x="80" y="124" text-anchor="middle">report_feedback</text>
-    <rect class="nd" x="20" y="150" width="120" height="44" rx="8"/>
-    <text class="t-title" x="80" y="168" text-anchor="middle">退款申请</text>
-    <text class="t-code" x="80" y="184" text-anchor="middle">refund_request</text>
-    <!-- Merge to ticket -->
-    <path class="edge" d="M140,52 L190,52 L190,110 L240,110" marker-end="url(#ar39)"/>
-    <path class="edge" d="M140,112 L190,112 L190,110 L240,110" marker-end="url(#ar39)"/>
-    <path class="edge" d="M140,172 L190,172 L190,110 L240,110" marker-end="url(#ar39)"/>
-    <rect class="nd-fill" x="240" y="86" width="140" height="50" rx="8"/>
-    <text class="t-w" x="310" y="106" text-anchor="middle">生成工单</text>
-    <text x="310" y="124" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">ticket · open</text>
-    <line class="edge" x1="380" y1="111" x2="432" y2="111" marker-end="url(#ar39)"/>
-    <rect class="nd" x="432" y="86" width="140" height="50" rx="8"/>
-    <text class="t-title" x="502" y="106" text-anchor="middle">客服回复</text>
-    <text class="t-sub" x="502" y="124" text-anchor="middle">customer_service</text>
-    <!-- Refund branch -->
-    <path class="edge-r" d="M310,136 L310,200 L432,200" marker-end="url(#ar39)"/>
-    <text class="t-lblr" x="330" y="180" text-anchor="middle">退款?</text>
-    <rect class="nd-warn" x="432" y="178" width="160" height="50" rx="8"/>
-    <text class="t-lblw" x="512" y="198" text-anchor="middle">调支付服务退款</text>
-    <text x="512" y="216" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">pay/refund · 原路退回</text>
-    <path class="edge" d="M592,200 L660,200 L660,111 L572,111" marker-end="url(#ar39)"/>
-    <text class="t-lbla" x="660" y="160" text-anchor="middle">退款结果</text>
-    <!-- Close -->
-    <line class="edge" x1="572" y1="111" x2="624" y2="111" marker-end="url(#ar39)"/>
-    <rect class="nd" x="624" y="86" width="140" height="50" rx="8"/>
-    <text class="t-title" x="694" y="106" text-anchor="middle">已回复</text>
-    <text class="t-code" x="694" y="124" text-anchor="middle">replied</text>
-    <line class="edge" x1="764" y1="111" x2="816" y2="111" marker-end="url(#ar39)"/>
-    <rect class="nd" x="816" y="86" width="124" height="50" rx="8" style="opacity:0.7"/>
-    <text class="t-title" x="878" y="106" text-anchor="middle" style="fill:var(--muted)">已关闭</text>
-    <text class="t-code" x="878" y="124" text-anchor="middle" style="fill:var(--muted)">closed</text>
-    <!-- Refund fail note -->
-    <text class="t-lblr" x="512" y="246" text-anchor="middle">退款失败进入处理中，记录原因，不静默成功</text>
+    <rect class="nd" x="20" y="20" width="110" height="40" rx="8"/>
+    <text class="t-title" x="75" y="38" text-anchor="middle">反馈/投诉</text>
+    <text class="t-code" x="75" y="52" text-anchor="middle">patient</text>
+    <rect class="nd" x="20" y="70" width="110" height="40" rx="8"/>
+    <text class="t-title" x="75" y="88" text-anchor="middle">报告纠错</text>
+    <text class="t-code" x="75" y="102" text-anchor="middle">report_fb</text>
+    <rect class="nd" x="20" y="120" width="110" height="40" rx="8"/>
+    <text class="t-title" x="75" y="138" text-anchor="middle">退款申请</text>
+    <text class="t-code" x="75" y="152" text-anchor="middle">refund_req</text>
+    <path class="edge" d="M130,40 L160,40 L160,90 L200,90" marker-end="url(#ar39)"/>
+    <path class="edge" d="M130,90 L160,90 L160,90 L200,90" marker-end="url(#ar39)"/>
+    <path class="edge" d="M130,140 L160,140 L160,90 L200,90" marker-end="url(#ar39)"/>
+    <rect class="nd-fill" x="200" y="66" width="120" height="48" rx="8"/>
+    <text class="t-w" x="260" y="86" text-anchor="middle">生成工单</text>
+    <text x="260" y="104" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">ticket · open</text>
+    <line class="edge" x1="320" y1="90" x2="350" y2="90" marker-end="url(#ar39)"/>
+    <rect class="nd" x="350" y="66" width="120" height="48" rx="8"/>
+    <text class="t-title" x="410" y="86" text-anchor="middle">客服回复</text>
+    <text class="t-sub" x="410" y="104" text-anchor="middle">customer_service</text>
+    <line class="edge" x1="470" y1="90" x2="500" y2="90" marker-end="url(#ar39)"/>
+    <polygon points="500,90 540,58 580,90 540,122" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="540" y="86" text-anchor="middle" style="font-size:12px">退款?</text>
+    <path class="edge" d="M540,122 L540,170 L600,170" marker-end="url(#ar39)" stroke="#B54708" stroke-width="1.5" fill="none"/>
+    <text class="t-lblr" x="555" y="148" text-anchor="middle" style="fill:var(--warn)">是</text>
+    <rect class="nd-warn" x="600" y="148" width="140" height="44" rx="8"/>
+    <text class="t-lblw" x="670" y="166" text-anchor="middle">调支付服务退款</text>
+    <text x="670" y="182" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">pay/refund · 原路退回</text>
+    <path class="edge" d="M740,170 L780,170 L780,90 L580,90" stroke="#7E9686" stroke-width="1.5" fill="none" marker-end="url(#ar39)"/>
+    <text class="t-lbla" x="780" y="135" text-anchor="middle" style="font-size:10px">退款结果</text>
+    <line class="edge" x1="580" y1="90" x2="620" y2="90" marker-end="url(#ar39)"/>
+    <text class="t-lbla" x="600" y="82" text-anchor="middle" style="font-size:10px">否</text>
+    <rect class="nd" x="620" y="66" width="120" height="48" rx="8"/>
+    <text class="t-title" x="680" y="86" text-anchor="middle">已回复</text>
+    <text class="t-code" x="680" y="104" text-anchor="middle">replied</text>
+    <line class="edge" x1="740" y1="90" x2="780" y2="90" marker-end="url(#ar39)"/>
+    <rect class="nd" x="780" y="66" width="120" height="48" rx="8" style="opacity:0.65"/>
+    <text class="t-title" x="840" y="86" text-anchor="middle" style="fill:var(--muted)">已关闭</text>
+    <text class="t-code" x="840" y="104" text-anchor="middle" style="fill:var(--muted)">closed</text>
+    <text class="t-lblr" x="670" y="210" text-anchor="middle" style="font-size:10.5px">退款失败进入处理中，记录原因，不静默成功</text>
   </svg>
   <div class="fig-notes">
     <span><i style="background:var(--accent)"></i>工单生成（open）</span>
-    <span><i style="background:var(--warn)"></i>触发退款流程</span>
-    <span><i style="background:var(--muted)"></i>终态：已关闭</span>
+    <span><i style="background:var(--warn)"></i>触发退款</span>
+    <span><i style="background:var(--muted)"></i>终态：closed</span>
     <span>退款走 pay 服务，工单只跟踪状态</span>
   </div>
 </figure>
 
 <h3>3.10 健康档案与慢病管理 <span class="h3n">PRD §4 · 接口文档 §5 · 任务-赵梦润 §一</span></h3>
 <figure class="fig">
-  <figcaption><span class="fig-no">图 3-10</span>健康档案与慢病管理流：建档 → 指标 → 慢病 → 随访 → AI 周报</figcaption>
+  <figcaption><span class="fig-no">图 3-10</span>健康档案与慢病管理流程</figcaption>
   <div class="fig-sub">患者健康数据以 userId 为锚点，档案 1:1 绑定用户；指标、用药、慢病、随访均为 1:N 子记录；AI 周报（二期）经 RPC 复用档案数据生成。本人数据隔离——只看自己。</div>
-  <svg class="figsvg" viewBox="0 0 960 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="健康档案与慢病管理流">
+  <svg class="figsvg" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="健康档案与慢病管理流程">
     <defs><marker id="ar310" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9686"/></marker></defs>
-    <!-- Patient -->
-    <rect class="nd-fill" x="20" y="120" width="120" height="50" rx="8"/>
-    <text class="t-w" x="80" y="140" text-anchor="middle">患者注册</text>
-    <text x="80" y="158" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">绑 patient 角色</text>
-    <line class="edge" x1="140" y1="145" x2="192" y2="145" marker-end="url(#ar310)"/>
-    <!-- Profile -->
-    <rect class="nd" x="192" y="120" width="130" height="50" rx="8"/>
-    <text class="t-title" x="257" y="140" text-anchor="middle">建立健康档案</text>
-    <text class="t-code" x="257" y="158" text-anchor="middle">health_profile 1:1</text>
-    <!-- Branches from profile -->
-    <path class="edge" d="M322,130 L372,130 L372,40 L432,40" marker-end="url(#ar310)"/>
-    <path class="edge" d="M322,145 L432,145" marker-end="url(#ar310)"/>
-    <path class="edge" d="M322,160 L372,160 L372,250 L432,250" marker-end="url(#ar310)"/>
-    <!-- Metric -->
-    <rect class="nd" x="432" y="16" width="140" height="48" rx="8"/>
-    <text class="t-title" x="502" y="36" text-anchor="middle">记录指标</text>
-    <text class="t-code" x="502" y="54" text-anchor="middle">metric · 血压/血糖</text>
-    <line class="edge" x1="572" y1="40" x2="624" y2="40" marker-end="url(#ar310)"/>
-    <rect class="nd" x="624" y="16" width="140" height="48" rx="8"/>
-    <text class="t-title" x="694" y="36" text-anchor="middle">趋势查看</text>
-    <text class="t-sub" x="694" y="54" text-anchor="middle">患者端图表</text>
-    <!-- Medication -->
-    <rect class="nd" x="432" y="120" width="140" height="50" rx="8"/>
-    <text class="t-title" x="502" y="140" text-anchor="middle">用药记录</text>
-    <text class="t-code" x="502" y="158" text-anchor="middle">medication</text>
-    <line class="edge" x1="572" y1="145" x2="624" y2="145" marker-end="url(#ar310)"/>
-    <rect class="nd" x="624" y="120" width="140" height="50" rx="8"/>
-    <text class="t-title" x="694" y="140" text-anchor="middle">AI 用药提示</text>
-    <text class="t-sub" x="694" y="158" text-anchor="middle">相互作用/过敏</text>
-    <!-- Chronic & Followup -->
-    <rect class="nd" x="432" y="226" width="140" height="48" rx="8"/>
-    <text class="t-title" x="502" y="246" text-anchor="middle">慢病标签 + 随访</text>
-    <text class="t-code" x="502" y="264" text-anchor="middle">chronic · followup</text>
-    <line class="edge" x1="572" y1="250" x2="624" y2="250" marker-end="url(#ar310)"/>
-    <rect class="nd" x="624" y="226" width="140" height="48" rx="8"/>
-    <text class="t-title" x="694" y="246" text-anchor="middle">随访打卡</text>
-    <text class="t-sub" x="694" y="264" text-anchor="middle">二期功能</text>
-    <!-- AI weekly report -->
-    <path class="edge-d" d="M764,40 L836,40 L836,145 L764,145" marker-end="url(#ar310)"/>
-    <path class="edge-d" d="M764,250 L836,250 L836,145 L764,145" marker-end="url(#ar310)"/>
-    <rect class="nd" x="836" y="120" width="112" height="50" rx="8" style="opacity:0.6"/>
-    <text class="t-title" x="892" y="140" text-anchor="middle" style="fill:var(--purple)">AI 周报</text>
-    <text class="t-sub" x="892" y="158" text-anchor="middle" style="fill:var(--purple)">二期 · RPC</text>
-    <!-- Data isolation note -->
-    <text class="t-lbl" x="20" y="200" style="fill:var(--accent-deep);font-weight:600">数据隔离：</text>
-    <text class="t-lbl" x="20" y="216">档案/指标/用药/随访</text>
-    <text class="t-lbl" x="20" y="230">仅本人可见，跨人 403</text>
+    <rect class="nd-fill" x="20" y="100" width="120" height="48" rx="8"/>
+    <text class="t-w" x="80" y="120" text-anchor="middle">患者注册</text>
+    <text x="80" y="138" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">绑 patient 角色</text>
+    <line class="edge" x1="140" y1="124" x2="170" y2="124" marker-end="url(#ar310)"/>
+    <rect class="nd" x="170" y="100" width="130" height="48" rx="8"/>
+    <text class="t-title" x="235" y="120" text-anchor="middle">建立健康档案</text>
+    <text class="t-code" x="235" y="138" text-anchor="middle">health_profile 1:1</text>
+    <line class="edge" x1="300" y1="124" x2="330" y2="124" marker-end="url(#ar310)"/>
+    <polygon points="330,124 375,80 420,124 375,168" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="375" y="120" text-anchor="middle" style="font-size:12px">操作?</text>
+    <text class="t-sub" x="375" y="136" text-anchor="middle" style="font-size:10px">类型</text>
+    <path class="edge" d="M375,80 L375,50 L460,50" marker-end="url(#ar310)"/>
+    <text class="t-lbla" x="400" y="42" text-anchor="middle" style="font-size:10px">指标</text>
+    <rect class="nd" x="460" y="26" width="130" height="48" rx="8"/>
+    <text class="t-title" x="525" y="46" text-anchor="middle">记录指标</text>
+    <text class="t-code" x="525" y="64" text-anchor="middle">metric · 血压/血糖</text>
+    <line class="edge" x1="590" y1="50" x2="620" y2="50" marker-end="url(#ar310)"/>
+    <rect class="nd" x="620" y="26" width="130" height="48" rx="8"/>
+    <text class="t-title" x="685" y="46" text-anchor="middle">趋势查看</text>
+    <text class="t-sub" x="685" y="64" text-anchor="middle">患者端图表</text>
+    <line class="edge" x1="420" y1="124" x2="460" y2="124" marker-end="url(#ar310)"/>
+    <text class="t-lbla" x="440" y="116" text-anchor="middle" style="font-size:10px">用药</text>
+    <rect class="nd" x="460" y="100" width="130" height="48" rx="8"/>
+    <text class="t-title" x="525" y="120" text-anchor="middle">用药记录</text>
+    <text class="t-code" x="525" y="138" text-anchor="middle">medication</text>
+    <line class="edge" x1="590" y1="124" x2="620" y2="124" marker-end="url(#ar310)"/>
+    <rect class="nd" x="620" y="100" width="130" height="48" rx="8"/>
+    <text class="t-title" x="685" y="120" text-anchor="middle">AI 用药提示</text>
+    <text class="t-sub" x="685" y="138" text-anchor="middle">相互作用/过敏</text>
+    <path class="edge" d="M375,168 L375,198 L460,198" marker-end="url(#ar310)"/>
+    <text class="t-lbla" x="400" y="190" text-anchor="middle" style="font-size:10px">慢病</text>
+    <rect class="nd" x="460" y="174" width="140" height="48" rx="8"/>
+    <text class="t-title" x="530" y="194" text-anchor="middle">慢病标签 + 随访</text>
+    <text class="t-code" x="530" y="212" text-anchor="middle">chronic · followup</text>
+    <line class="edge" x1="600" y1="198" x2="620" y2="198" marker-end="url(#ar310)"/>
+    <rect class="nd" x="620" y="174" width="130" height="48" rx="8"/>
+    <text class="t-title" x="685" y="194" text-anchor="middle">随访打卡</text>
+    <text class="t-sub" x="685" y="212" text-anchor="middle">二期功能</text>
+    <path class="edge" d="M750,50 L800,50 L800,124 L770,124" stroke="#6941C6" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar310)"/>
+    <path class="edge" d="M750,198 L800,198 L800,124 L770,124" stroke="#6941C6" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#ar310)"/>
+    <rect class="nd" x="770" y="100" width="120" height="48" rx="8" style="opacity:0.6"/>
+    <text class="t-title" x="830" y="120" text-anchor="middle" style="fill:var(--purple)">AI 周报</text>
+    <text class="t-sub" x="830" y="138" text-anchor="middle" style="fill:var(--purple)">二期 · RPC</text>
+    <text class="t-lbl" x="20" y="240" style="fill:var(--accent-deep);font-weight:600">数据隔离：档案/指标/用药/随访仅本人可见，跨人 403</text>
   </svg>
   <div class="fig-notes">
     <span><i style="background:var(--accent)"></i>档案核心流程</span>
-    <span><i style="border-top:2px dashed var(--purple);background:none;height:0"></i>AI 周报复用档案数据（二期）</span>
+    <span><i style="border-top:2px dashed var(--purple);background:none;height:0"></i>AI 周报（二期 RPC）</span>
     <span>指标/用药/慢病/随访均为档案子记录</span>
-    <span>随访与 AI 周报为二期功能</span>
   </div>
 </figure>
 
 <h3>3.11 知识库管理 <span class="h3n">PRD §4.4 · 接口文档 §3 · 任务-徐厚林 §二</span></h3>
 <figure class="fig">
-  <figcaption><span class="fig-no">图 3-11</span>知识库管理流：录入 → 审核 → 生效 → RAG 索引</figcaption>
+  <figcaption><span class="fig-no">图 3-11</span>知识库管理流程</figcaption>
   <div class="fig-sub">RAG 知识库与科普文章是两条独立流；知识审核通过且在有效期内才入 RAG 索引；支持手动录入、PDF/Word 导入；版本和生效/失效日期全程可追溯。</div>
-  <svg class="figsvg" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="知识库管理流">
+  <svg class="figsvg" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="知识库管理流程">
     <defs><marker id="ar311" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9686"/></marker></defs>
-    <!-- Knowledge operator lane -->
-    <text class="t-lbl" x="14" y="58" style="fill:var(--muted);font-size:10px">知识库运营专员</text>
-    <text class="t-lbl" x="14" y="138" style="fill:var(--muted);font-size:10px">审核专员</text>
-    <text class="t-lbl" x="14" y="228" style="fill:var(--muted);font-size:10px">系统（RAG）</text>
-    <line x1="84" y1="20" x2="84" y2="280" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 3"/>
-    <!-- Input methods -->
-    <rect class="nd" x="100" y="34" width="110" height="44" rx="8"/>
-    <text class="t-title" x="155" y="52" text-anchor="middle">手动录入</text>
-    <text class="t-code" x="155" y="68" text-anchor="middle">text input</text>
-    <rect class="nd" x="220" y="34" width="110" height="44" rx="8"/>
-    <text class="t-title" x="275" y="52" text-anchor="middle">PDF/Word 导入</text>
-    <text class="t-code" x="275" y="68" text-anchor="middle">file import</text>
-    <path class="edge" d="M210,56 L220,56" marker-end="url(#ar311)"/>
-    <path class="edge" d="M330,56 L382,56" marker-end="url(#ar311)"/>
-    <!-- Knowledge document -->
-    <rect class="nd" x="382" y="34" width="130" height="50" rx="8"/>
-    <text class="t-title" x="447" y="52" text-anchor="middle">知识文档</text>
-    <text class="t-code" x="447" y="70" text-anchor="middle">source + version</text>
-    <line class="edge" x1="447" y1="84" x2="447" y2="110" marker-end="url(#ar311)"/>
-    <!-- Review -->
-    <rect class="nd" x="382" y="110" width="130" height="50" rx="8"/>
-    <text class="t-title" x="447" y="130" text-anchor="middle">提交审核</text>
-    <text class="t-code" x="447" y="148" text-anchor="middle">auditStatus: pending</text>
-    <!-- Approve -->
-    <path class="edge" d="M512,128 L590,128 L590,52 L642,52" marker-end="url(#ar311)"/>
-    <text class="t-lbla" x="550" y="120" text-anchor="middle">通过</text>
-    <!-- Reject -->
-    <path class="edge-r" d="M382,128 L334,128 L334,84" marker-end="url(#ar311)"/>
-    <text class="t-lblr" x="358" y="120" text-anchor="middle">驳回</text>
-    <text class="t-lblr" x="334" y="28" text-anchor="middle" style="font-size:10px">退回修改</text>
-    <!-- Effective check -->
-    <rect class="nd-fill" x="642" y="34" width="130" height="50" rx="8"/>
-    <text class="t-w" x="707" y="52" text-anchor="middle">生效校验</text>
-    <text x="707" y="70" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">effectiveAt ≤ now</text>
-    <text x="707" y="82" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">≤ expireAt</text>
-    <line class="edge" x1="707" y1="84" x2="707" y2="200" marker-end="url(#ar311)"/>
-    <!-- RAG index -->
-    <rect class="nd" x="642" y="200" width="130" height="50" rx="8"/>
-    <text class="t-title" x="707" y="220" text-anchor="middle">入 RAG 索引</text>
-    <text class="t-code" x="707" y="238" text-anchor="middle">vectorize + index</text>
-    <line class="edge" x1="772" y1="225" x2="824" y2="225" marker-end="url(#ar311)"/>
-    <!-- AI retrieval -->
-    <rect class="nd" x="824" y="200" width="120" height="50" rx="8"/>
-    <text class="t-title" x="884" y="220" text-anchor="middle">AI 检索回答</text>
-    <text class="t-sub" x="884" y="238" text-anchor="middle">附来源标注</text>
-    <!-- Expired branch -->
-    <path class="edge-r" d="M772,52 L824,52" marker-end="url(#ar311)"/>
-    <text class="t-lblr" x="798" y="44" text-anchor="middle">失效</text>
-    <rect class="nd-warn" x="824" y="34" width="120" height="44" rx="8"/>
-    <text class="t-lblw" x="884" y="52" text-anchor="middle">移出索引</text>
-    <text x="884" y="68" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">expireAt &lt; now</text>
-    <!-- Not approved note -->
-    <text class="t-lblr" x="447" y="182" text-anchor="middle" style="font-size:10.5px">未审核通过的知识不进入 RAG 索引</text>
+    <rect class="nd" x="20" y="36" width="110" height="44" rx="8"/>
+    <text class="t-title" x="75" y="54" text-anchor="middle">手动录入</text>
+    <text class="t-code" x="75" y="70" text-anchor="middle">text</text>
+    <rect class="nd" x="140" y="36" width="120" height="44" rx="8"/>
+    <text class="t-title" x="200" y="54" text-anchor="middle">PDF/Word 导入</text>
+    <text class="t-code" x="200" y="70" text-anchor="middle">file import</text>
+    <path class="edge" d="M130,58 L140,58" marker-end="url(#ar311)"/>
+    <path class="edge" d="M260,58 L290,58" marker-end="url(#ar311)"/>
+    <rect class="nd" x="290" y="36" width="130" height="48" rx="8"/>
+    <text class="t-title" x="355" y="56" text-anchor="middle">知识文档</text>
+    <text class="t-code" x="355" y="74" text-anchor="middle">source + version</text>
+    <line class="edge" x1="420" y1="60" x2="450" y2="60" marker-end="url(#ar311)"/>
+    <rect class="nd" x="450" y="36" width="130" height="48" rx="8"/>
+    <text class="t-title" x="515" y="56" text-anchor="middle">提交审核</text>
+    <text class="t-code" x="515" y="74" text-anchor="middle">audit: pending</text>
+    <line class="edge" x1="580" y1="60" x2="610" y2="60" marker-end="url(#ar311)"/>
+    <polygon points="610,60 650,28 690,60 650,92" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="650" y="56" text-anchor="middle" style="font-size:12px">审核?</text>
+    <text class="t-sub" x="650" y="72" text-anchor="middle" style="font-size:10px">结果</text>
+    <path class="edge-r" d="M610,60 L515,60 L515,84" stroke="#B42318" stroke-width="1.5" fill="none" marker-end="url(#ar311)"/>
+    <text class="t-lblr" x="560" y="52" text-anchor="middle" style="fill:var(--danger)">驳回</text>
+    <text class="t-lblr" x="515" y="100" text-anchor="middle" style="font-size:10px">退回修改</text>
+    <line class="edge" x1="690" y1="60" x2="720" y2="60" marker-end="url(#ar311)"/>
+    <text class="t-lbla" x="705" y="52" text-anchor="middle" style="font-size:10px">通过</text>
+    <polygon points="720,60 760,28 800,60 760,92" fill="#F4F1E8" stroke="#C8C2B0" stroke-width="1.5"/>
+    <text class="t-title" x="760" y="56" text-anchor="middle" style="font-size:11px">有效?</text>
+    <text class="t-sub" x="760" y="72" text-anchor="middle" style="font-size:9px">在有效期内</text>
+    <path class="edge-r" d="M800,60 L840,60" stroke="#B54708" stroke-width="1.5" marker-end="url(#ar311)"/>
+    <text class="t-lblr" x="820" y="52" text-anchor="middle" style="fill:var(--warn)">失效</text>
+    <rect class="nd-warn" x="840" y="36" width="110" height="44" rx="8"/>
+    <text class="t-lblw" x="895" y="54" text-anchor="middle">移出索引</text>
+    <text x="895" y="70" text-anchor="middle" style="font-size:10px;fill:var(--ink)">expireAt&lt;now</text>
+    <line class="edge" x1="760" y1="92" x2="760" y2="150" marker-end="url(#ar311)"/>
+    <text class="t-lbla" x="780" y="125" text-anchor="middle" style="font-size:10px">有效</text>
+    <rect class="nd-fill" x="695" y="150" width="130" height="48" rx="8"/>
+    <text class="t-w" x="760" y="170" text-anchor="middle">入 RAG 索引</text>
+    <text x="760" y="188" text-anchor="middle" style="font-size:10.5px;fill:#EAF5EC">vectorize + index</text>
+    <line class="edge" x1="825" y1="174" x2="855" y2="174" marker-end="url(#ar311)"/>
+    <rect class="nd" x="855" y="150" width="90" height="48" rx="8"/>
+    <text class="t-title" x="900" y="170" text-anchor="middle" style="font-size:13px">AI 检索</text>
+    <text class="t-sub" x="900" y="188" text-anchor="middle" style="font-size:10px">附来源</text>
+    <text class="t-lblr" x="650" y="120" text-anchor="middle" style="font-size:10.5px">未审核通过的知识不进入 RAG 索引</text>
+    <text class="t-lbl" x="20" y="220" style="fill:var(--muted);font-size:10.5px">知识库 ≠ 科普文章，两条独立流；版本和生效/失效日期全程可追溯</text>
   </svg>
   <div class="fig-notes">
-    <span><i style="background:var(--accent)"></i>生效且在有效期内 → RAG</span>
-    <span><i style="background:var(--warn)"></i>失效 → 移出索引</span>
-    <span><i style="background:var(--danger)"></i>驳回 → 退回修改</span>
-    <span>知识库 ≠ 科普文章，两条独立流</span>
+    <span><i style="background:var(--accent)"></i>有效 → 入 RAG</span>
+    <span><i style="background:var(--warn)"></i>失效 → 移出</span>
+    <span><i style="background:var(--danger)"></i>驳回 → 退回</span>
+    <span>知识库 ≠ 科普文章</span>
   </div>
 </figure>
 </section>
